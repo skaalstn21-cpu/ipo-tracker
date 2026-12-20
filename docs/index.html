@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공모주 오버행 트래커</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='9' width='3' height='6' fill='%2384b9f3'/><rect x='6' y='5' width='3' height='10' fill='%23257de0'/><rect x='11' y='1' width='3' height='14' fill='%230e3d7e'/></svg>">
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#191919;--ink2:#666;--line:#e4e4e0;--hover:#f1f5fa;
+--blue:#257de0;--blue-soft:#9dc8f7;--track:#ecece8;--mid:#c9c9c4;--red:#ec4647;--up:#cf2f31;--down:#1b64be;--warn:#8a5a00;--warnbg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#303030;--hover:#202732;
+--blue:#338ced;--blue-soft:#1b4f8f;--track:#2a2a2a;--mid:#565656;--red:#eb6263;--up:#f07a7b;--down:#6aabf1;--warn:#fbc95e;--warnbg:#33290f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;line-height:1.25;margin:0;letter-spacing:-.02em}
+h2{font-size:18px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:13px;margin:6px 0 0}
+section{margin-top:32px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{all:unset;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+input[type=search]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:170px}
+label.chk{font-size:13px;color:var(--ink2);display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+#list td,#list th{padding-left:9px;padding-right:9px}
+th{font-size:12px;font-weight:500;color:var(--ink2);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th.l,td.l{text-align:left}
+th button{all:unset;cursor:pointer}
+th button:hover{color:var(--ink)}
+tbody tr.go{cursor:pointer}
+tbody tr.go:hover td{background:var(--hover)}
+.nm{all:unset;cursor:pointer;font-weight:600}
+.s{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--ink2)}
+.tag.ipo{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.meter{display:inline-block;width:72px;height:8px;border-radius:4px;background:var(--track);vertical-align:middle;margin-right:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:9px 12px;font-size:13px;margin-top:14px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(760px,100vw);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;box-shadow:-8px 0 40px #0003}
+dialog::backdrop{background:#0006}
+.d{padding:24px 24px 48px}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.x{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px 18px;margin:18px 0 0}
+.kv div span{display:block;font-size:12px;color:var(--ink2)}
+.kv div b{font-size:17px;font-weight:600}
+.d h3{font-size:15px;margin:30px 0 10px}
+.d table{font-size:13px}.d td,.d th{padding:8px 8px}
+.cum{display:flex;width:100%;min-width:130px;height:12px;background:var(--track);border-radius:4px;overflow:hidden;gap:2px;margin-top:4px}
+.cum i{display:block;height:100%}
+.c0{background:var(--blue-soft)}.c1{background:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seg3{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.seg3 i{height:100%}
+footer{margin-top:36px;font-size:13px;color:var(--ink2)}
+footer dt{color:var(--ink);font-weight:600;margin-top:12px}footer dd{margin:2px 0 0}
+a{color:var(--down)}
+@media(max-width:640px){main{padding:20px 12px 40px}.d{padding:18px 14px 40px}h1{font-size:22px}th,td{padding:9px 9px}
+#list td.l:first-child,#list th.l:first-child{position:sticky;left:0;background:var(--card);max-width:130px;white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>공모주 오버행 트래커</h1>
+  <p class="sub" id="upd">불러오는 중…</p>
+  <div id="stale"></div>
+</header>
+
+<section>
+  <div class="bar"><h2>다가오는 상장·락업 해제</h2>
+    <div class="ctl"><div class="seg" id="days"><button data-v="14">2주</button><button data-v="30">1개월</button><button data-v="90">3개월</button></div>
+    <label class="chk"><input type="checkbox" id="small"> 1% 미만 물량도 보기</label></div></div>
+  <div class="wrap"><table id="cal"><thead><tr><th class="l">날짜</th><th class="l">종목</th><th class="l">내용</th><th>풀리는 물량<span class="s">상장주식 대비</span></th><th>기존 유통물량 대비</th><th>금액<span class="s">현재가 기준</span></th><th class="l">물량 주인</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <div class="bar"><h2>종목별 수요예측과 유통물량</h2>
+    <div class="ctl"><div class="seg" id="flt"><button data-v="all">전체</button><button data-v="up">상장 전</button><button data-v="on">상장 후</button></div>
+    <input type="search" id="q" placeholder="종목·주관사 검색" aria-label="종목·주관사 검색"></div></div>
+  <div class="wrap"><table id="list"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <div class="bar"><h2>기관 선호도별 상장 후 성과</h2></div>
+  <div class="wrap"><table id="perf"><thead><tr><th class="l">기관 선호도</th><th>상장 종목</th><th>첫날 종가 수익률<span class="s">중앙값</span></th><th>첫날 공모가 웃돈 종목</th><th>현재 수익률<span class="s">중앙값</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="sub">종목 수가 적어 참고용입니다. 수익률은 모두 공모가 대비이며 무상증자 등 권리락은 조정하지 않았습니다.</p>
+</section>
+
+<footer>
+  <dl>
+    <dt>상장일 유통비율</dt><dd>보호예수가 없는 주식 ÷ 상장주식수. 기관이 실제로 배정받은 의무보유확약 물량까지 빼고 계산해서, 확약을 빼지 않는 증권신고서 표보다 낮게 나옵니다.</dd>
+    <dt>락업 해제일</dt><dd>상장일에 보호예수 기간을 더한 날입니다. 휴장일이면 다음 거래일로 표시합니다. ‘약’이 붙은 우리사주 물량은 예탁일 기준이라 며칠 차이날 수 있습니다.</dd>
+    <dt>확약 신청과 확약 배정</dt><dd>신청은 수요예측 때 기관이 써낸 수량 중 확약 비율, 배정은 기관이 실제 받은 주식 중 확약 비율입니다.</dd>
+    <dt>기관 선호도 (자체 기준 100점)</dt><dd>경쟁률 30점(1,200:1 이상 만점) + 밴드 상단 이상 신청 비율 30점 + 확약 신청 비율 25점(20% 이상 만점) + 확정 공모가 위치 15점. 80점 이상 매우 높음, 60점 이상 높음, 40점 이상 보통, 그 아래 낮음.</dd>
+    <dt>출처</dt><dd><a href="http://www.38.co.kr/html/fund/index.htm?o=k">38커뮤니케이션</a>(일정·수요예측·시세), <a href="http://www.ipostock.co.kr/">아이피오스탁</a>(주주별 보호예수). 스팩은 제외합니다. 투자 판단 전에는 DART 원문을 확인하세요.</dd>
+  </dl>
+</footer>
+</main>
+<dialog id="dlg" aria-label="종목 상세"><div class="d"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>n==null?'–':Math.round(n).toLocaleString('ko-KR');
+const pc=(n,d=1)=>n==null?'–':n.toFixed(d)+'%';
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+const gap=d=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
+const dday=d=>{const g=gap(d);return g===0?'오늘':g>0?`D-${g}`:`${-g}일 전`};
+const wd=d=>'일월화수목금토'[new Date(d+'T00:00Z').getUTCDay()];
+const md=d=>`${+d.slice(5,7)}/${+d.slice(8)} (${wd(d)})`;
+const ymd=d=>d?d.slice(2).replaceAll('-','.'):'–';
+const eok=w=>w==null?'–':w>=1e12?(w/1e12).toFixed(1)+'조원':w>=1e8?nf(w/1e8)+'억원':nf(w/1e4)+'만원';
+const ret=(a,b)=>a&&b?(a/b-1)*100:null;
+const rt=r=>r==null?'<span class="mute">–</span>':`<span class="${r>0?'up':r<0?'down':''}">${r>0?'+':''}${r.toFixed(1)}%</span>`;
+const median=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const KIND={'확약':'기관 확약','최대주주':'최대주주 등','주관사':'주관사','우리사주':'우리사주','기존주주':'기존 주주(VC 등)','기관배정':'공모 기관','일반배정':'공모 일반'};
+const mainKind=by=>Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k])=>KIND[k]||k).slice(0,2).join(', ');
+let D,days=30,flt='all',sort={k:'listing',dir:-1};
+
+function press(id,v,fn){const el=$(id);const set=x=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(x)));set(v);
+  el.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.v);fn(b.dataset.v)}}}
+function next(x){return (x.overhang?.events||[]).find(e=>e.trade_date&&e.trade_date>=today&&e.pct>=1)}
+const price=x=>x.now||x.price;
+
+function cal(){
+  const ev=[];
+  for(const x of D.items){
+    if(x.listing&&x.listing>=today&&gap(x.listing)<=days) ev.push({d:x.listing,x,ipo:1});
+    for(const e of x.overhang?.events||[]) if(e.trade_date&&x.listing&&e.trade_date>=today&&gap(e.trade_date)<=days&&($('#small').checked||e.pct>=1)) ev.push({d:e.trade_date,x,e});
+  }
+  ev.sort((a,b)=>a.d.localeCompare(b.d)||(b.e?.pct??999)-(a.e?.pct??999));
+  $('#cal tbody').innerHTML=ev.map(({d,x,e,ipo},i)=>{
+    const o=x.overhang, sh=ipo?o?.free:e.shares, p=ipo?o?.free_pct:e.pct;
+    return `<tr class="go" data-no="${esc(x.no)}"><td class="l">${ev[i-1]?.d===d?'':`${md(d)}<span class="s">${dday(d)}</span>`}</td>
+    <td class="l"><button class="nm">${esc(x.name)}</button><span class="s">${x.listing<=today?`공모가 대비 ${rt(ret(x.now,x.price))}`:`공모가 ${nf(x.price)}원`}</span></td>
+    <td class="l">${ipo?'<span class="tag ipo">신규 상장</span>':`<span class="tag">${e.approx?'약 ':''}${esc(e.label)} 해제</span>`}</td>
+    <td><b>${pc(p)}</b><span class="s">${nf(sh)}주</span></td>
+    <td>${ipo?'<span class="mute">첫날 유통</span>':`<span class="meter"><i style="width:${Math.min(e.vs_float,100)}%"></i></span>+${pc(e.vs_float,0)}`}</td>
+    <td>${sh&&price(x)?eok(sh*price(x)):'–'}</td><td class="l mute">${ipo?(o?esc(mainKind(o.free_by)):''):esc(mainKind(e.by))}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">이 기간에는 예정된 일정이 없습니다.</td></tr>';
+}
+
+const COL=[
+ ['name','종목','l',x=>`<button class="nm">${esc(x.name)}</button><span class="s">${esc((x.lead||'').split(',')[0])}</span>`,x=>x.name],
+ ['listing','상장일','',x=>x.listing?`${ymd(x.listing)}<span class="s">${dday(x.listing)}</span>`:`<span class="mute">미정</span><span class="s">${x.forecast?`수요예측 ${md(x.forecast[0])}~`:''}</span>`,x=>x.listing||'9999'],
+ ['price','공모가','',x=>x.price?`${nf(x.price)}<span class="s">${esc(x.band_pos||'')}</span>`:x.band?`<span class="mute">${nf(x.band[0])}~${nf(x.band[1])}</span><span class="s">희망 밴드</span>`:'–',x=>x.price],
+ ['score','기관 선호도','',x=>x.score==null?'<span class="mute">수요예측 전</span>':`<b>${esc(x.grade)}</b><span class="s">${x.score}점</span>`,x=>x.score],
+ ['inst_comp','기관 경쟁률','',x=>x.inst_comp?`${nf(x.inst_comp)}:1<span class="s">${nf(x.inst_n)}곳</span>`:'–',x=>x.inst_comp],
+ ['top_pct','상단 이상 신청','',x=>pc(x.top_pct,0),x=>x.top_pct],
+ ['ca','확약 신청','',x=>x.inst_comp?`${pc(x.commit_applied_pct)}<span class="s">배정 ${pc(x.commit_alloc_pct,0)}</span>`:'–',x=>x.commit_applied_pct],
+ ['free','상장일 유통비율','',x=>x.overhang?`${pc(x.overhang.free_pct)}<span class="s">${price(x)?eok(x.overhang.free*price(x)):''}</span>`:'–',x=>x.overhang?.free_pct],
+ ['next','다음 락업 해제','',x=>{const e=next(x);return !x.listing?'<span class="mute">상장일 미정</span>':e?`${ymd(e.trade_date)} <b>${pc(e.pct)}</b><span class="s">${dday(e.trade_date)}, ${esc(e.label)}</span>`:'–'},x=>x.listing?next(x)?.trade_date:null],
+ ['r1','첫날 종가','',x=>rt(ret(x.close1,x.price)),x=>ret(x.close1,x.price)],
+ ['rn','현재','',x=>`${rt(ret(x.now,x.price))}<span class="s">${x.now?nf(x.now)+'원':''}</span>`,x=>ret(x.now,x.price)]];
+function list(){
+  $('#list thead').innerHTML='<tr>'+COL.map(([k,t,c])=>`<th class="${c}" aria-sort="${sort.k===k?(sort.dir>0?'ascending':'descending'):'none'}"><button data-k="${k}">${t}${sort.k===k?(sort.dir>0?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
+  const q=$('#q').value.trim().toLowerCase(), g=COL.find(c=>c[0]===sort.k)[4];
+  const it=D.items.filter(x=>(flt==='all'||(flt==='on')===!!(x.listing&&x.listing<=today))&&(!q||(x.name+(x.lead||'')).toLowerCase().includes(q)))
+   .sort((a,b)=>{const u=g(a),v=g(b);if(u==null)return v==null?0:1;if(v==null)return -1;return (typeof u==='string'?u.localeCompare(v,'ko'):u-v)*sort.dir});
+  $('#list tbody').innerHTML=it.map(x=>`<tr class="go" data-no="${esc(x.no)}">`+COL.map(c=>`<td class="${c[2]}">${c[3](x)}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${COL.length}" class="empty">조건에 맞는 종목이 없습니다.</td></tr>`;
+}
+function perf(){
+  $('#perf tbody').innerHTML=['매우 높음','높음','보통','낮음'].map(g=>{
+    const s=D.items.filter(x=>x.grade===g&&x.close1&&x.price), a=s.map(x=>ret(x.close1,x.price)), n=s.map(x=>ret(x.now,x.price)).filter(v=>v!=null);
+    return `<tr><td class="l"><b>${g}</b></td><td>${s.length}</td><td>${rt(median(a))}</td><td>${s.length?`${a.filter(v=>v>0).length}/${s.length}`:'–'}</td><td>${rt(median(n))}</td></tr>`}).join('');
+}
+
+function detail(no){
+  const x=D.items.find(i=>i.no===no); if(!x)return;
+  const o=x.overhang, kv=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+  let h=`<div class="dh"><div><h2 style="font-size:22px">${esc(x.name)}</h2><p class="sub">${[x.market,x.code,x.sector,x.lead].filter(v=>v&&v!=='-').map(esc).join(' · ')}</p></div><button class="x" autofocus>닫기</button></div>`;
+  h+=`<div class="kv">${kv('상장일',x.listing?`${ymd(x.listing)} (${wd(x.listing)})`:'미정')}${kv('공모가',x.price?nf(x.price)+'원':'미확정')}${kv('희망 밴드',x.band?`${nf(x.band[0])}~${nf(x.band[1])}원`:'–')}${kv('시가총액(공모가)',o&&x.price?eok(o.total*x.price):'–')}${kv('일반 청약 경쟁률',x.retail_comp?x.retail_comp.toLocaleString()+':1':'–')}${kv('현재가',x.now?`${nf(x.now)}원 <small>${rt(ret(x.now,x.price))}</small>`:'–')}</div>`;
+  if(x.warn?.length) h+=`<div class="note">${x.warn.map(esc).join('<br>')}</div>`;
+  h+='<h3>수요예측: 기관이 얼마나 원했나</h3>';
+  if(x.inst_comp){
+    h+=`<div class="kv" style="margin-top:0">${kv('기관 선호도',x.score!=null?`${x.grade} (${x.score}점)`:'–')}${kv('기관 경쟁률',x.inst_comp.toLocaleString()+':1')}${kv('참여 기관',x.inst_n?nf(x.inst_n)+'곳':'–')}${kv('확약 신청',pc(x.commit_applied_pct,2))}${kv('확약 배정',pc(x.commit_alloc_pct))}${kv('확정가 위치',esc(x.band_pos||'–'))}</div>`;
+    if(x.score_parts) h+=`<p class="sub">점수 구성: 경쟁률 ${x.score_parts['경쟁률']}/30, 상단 신청 ${x.score_parts['상단신청']}/30, 확약 ${x.score_parts['확약']}/25, 공모가 위치 ${x.score_parts['공모가']}/15</p>`;
+    if(x.dist){const t=x.dist,s=Object.values(t).reduce((a,b)=>a+b,0),P=[['밴드 상단 이상·가격 미제시',t['상단초과']+t['상단']+t['미제시'],'--blue'],['밴드 안쪽·하단',t['밴드내']+t['하단']+(t['기타']||0),'--mid'],['밴드 하단 미만',t['하단미만'],'--red']];
+      h+=`<p class="sub" style="margin:16px 0 6px">기관이 써낸 가격 (신청 수량 기준)</p><div class="seg3">${P.map(p=>p[1]?`<i title="${p[0]} ${pc(p[1]/s*100)}" style="width:${p[1]/s*100}%;background:var(${p[2]})"></i>`:'').join('')}</div><div class="legend">${P.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[0]} ${pc(p[1]/s*100)}</span>`).join('')}</div>`}
+    if(x.commit_applied?.total){const b=x.commit_applied.by;h+=`<div class="wrap" style="margin-top:12px"><table><thead><tr><th class="l">확약 기간</th>${Object.keys(b).map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody><tr><td class="l">신청 수량</td>${Object.values(b).map(v=>`<td>${nf(v)}주</td>`).join('')}</tr></tbody></table></div>`}
+  } else h+=`<p class="mute">아직 수요예측 결과가 없습니다.${x.forecast?` 수요예측: ${md(x.forecast[0])} ~ ${md(x.forecast[1])}`:''}</p>`;
+  h+='<h3>오버행: 언제 얼마나 풀리나</h3>';
+  if(o){
+    h+=`<div class="legend"><span><i class="c0"></i>이미 유통 중</span><span><i class="c1"></i>그날 풀리는 물량</span><span>${nf(o.total)}주 = 100%</span></div><div class="wrap"><table><thead><tr><th class="l">날짜</th><th class="l">구분</th><th>물량</th><th class="l" style="width:32%">누적 유통비율</th><th class="l">주인</th></tr></thead><tbody>`;
+    const row=(d,l,s,p,c0,cum,k,past)=>`<tr><td class="l">${d?`${ymd(d)}<span class="s">${past?'지남':dday(d)}</span>`:'–'}</td><td class="l">${l}</td><td>${pc(p)}<span class="s">${nf(s)}주</span></td><td class="l">${pc(cum)}<div class="cum" title="누적 ${pc(cum)}">${c0>0?`<i class="c0" style="width:${c0}%"></i>`:''}<i class="c1" style="width:${p}%"></i></div></td><td class="l mute" style="white-space:normal">${esc(k)}</td></tr>`;
+    h+=row(x.listing,'상장일',o.free,o.free_pct,0,o.free_pct,mainKind(o.free_by),x.listing&&x.listing<today);
+    for(const e of o.events) h+=row(e.trade_date,(e.approx?'약 ':'')+esc(e.label),e.shares,e.pct,e.cum_pct-e.pct,e.cum_pct,mainKind(e.by),e.trade_date&&e.trade_date<today);
+    h+='</tbody></table></div><h3>주주별 보호예수</h3><div class="wrap"><table><thead><tr><th class="l">주주</th><th>주식수</th><th>지분</th><th class="l">보호예수</th></tr></thead><tbody>'+
+      x.lock.rows.map(r=>`<tr><td class="l" style="white-space:normal">${esc(r.holder)}</td><td>${nf(r.shares)}</td><td>${pc(r.shares/o.total*100,2)}</td><td class="l">${!r.lock?'없음':r.until?ymd(r.until)+'까지':r.n?`${r.approx?'예탁 후':'상장 후'} ${r.n}${r.unit}`:'기간 미확인'}</td></tr>`).join('')+'</tbody></table></div>';
+  } else h+='<p class="mute">보호예수 자료가 아직 없습니다.</p>';
+  h+=`<p class="sub" style="margin-top:20px">원문: <a target="_blank" rel="noopener" href="http://www.38.co.kr/html/fund/?o=v&no=${encodeURIComponent(x.no)}">38커뮤니케이션</a>${x.ips?`, <a target="_blank" rel="noopener" href="http://www.ipostock.co.kr/view_pg/view_02.asp?code=${encodeURIComponent(x.ips)}">아이피오스탁</a>`:''}</p>`;
+  $('#dlg .d').innerHTML=h; const g=$('#dlg'); if(!g.open)g.showModal(); g.scrollTop=0; history.replaceState(null,'','#'+no);
+}
+$('#dlg').onclick=e=>{if(e.target.id==='dlg'||e.target.closest('.x'))$('#dlg').close()};
+$('#dlg').onclose=()=>history.replaceState(null,'',location.pathname);
+document.querySelectorAll('#cal tbody,#list tbody').forEach(t=>t.onclick=e=>{const r=e.target.closest('tr.go');if(r)detail(r.dataset.no)});
+$('#list thead').onclick=e=>{const b=e.target.closest('button');if(!b)return;sort=sort.k===b.dataset.k?{k:sort.k,dir:-sort.dir}:{k:b.dataset.k,dir:b.dataset.k==='name'||b.dataset.k==='next'?1:-1};list()};
+$('#q').oninput=list; $('#small').onchange=cal;
+fetch('data.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  D=j; const on=j.items.filter(x=>x.listing&&x.listing<=today).length;
+  $('#upd').textContent=`${j.updated.slice(0,16).replace('T',' ')} 갱신 · 상장 ${on}종목, 상장 전 ${j.items.length-on}종목 (스팩 제외)`;
+  const old=(Date.now()-Date.parse(j.updated))/864e5;
+  if(old>4) $('#stale').innerHTML=`<div class="note">${Math.floor(old)}일째 자료가 갱신되지 않았습니다. GitHub 저장소의 Actions 탭에서 실패한 실행이 있는지 확인하세요.</div>`;
+  press('#days',days,v=>{days=+v;cal()}); press('#flt',flt,v=>{flt=v;list()});
+  cal();list();perf(); if(location.hash.length>1)detail(location.hash.slice(1));
+}).catch(e=>{$('#upd').textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침하세요. ('+e.message+')'});
+</script>
+</body>
+</html>

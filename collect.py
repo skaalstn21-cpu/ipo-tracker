@@ -10,6 +10,7 @@ import holidays
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "docs" / "data.json"
+PROFILES = ROOT / "profiles.json"       # 직접 쓴 기업 소개. 없는 종목은 출처의 첫 문장을 쓴다
 KST = dt.timezone(dt.timedelta(hours=9))
 TODAY = dt.datetime.now(KST).date()
 WINDOW_DAYS = 190            # 새로 편입할 상장 종목: 상장 후 약 6개월 이내 (6개월 락업까지 추적)
@@ -119,6 +120,19 @@ def list38(o, pages):
                 yield m[1], c
 
 
+def about(txt):
+    """출처의 사업현황에서 첫 문장만 짧게 뽑는다. 직접 쓴 소개가 없는 새 종목에 쓴다."""
+    m = re.search(r"1\. ?사업 ?(?:현황|의 ?개요|개요)[ |\-]*", txt)
+    if not m:
+        return None
+    t = re.split(r"(?<=다)\. |2\. ?매출", txt[m.end():m.end() + 900].replace("|", " "))[0]
+    t = re.sub(r"\([^()]*\)", "", t)
+    t = re.sub(r"^\s*(?:당사는|사는|동사는)\s*", "", re.sub(r"\s+", " ", t)).strip(" .-")
+    if len(t) < 15:
+        return None
+    return t + "." if len(t) <= 120 else t[:117].rsplit(" ", 1)[0] + "…"
+
+
 def price_dist(txt, band):
     """가격대별 신청수량. 사이트 표기가 제각각이라 라벨 속 가격을 밴드와 비교해 분류한다."""
     i = txt.find("단순경쟁")
@@ -189,6 +203,7 @@ def detail38(no):
     if m:
         d["inst_n"], d["inst_qty"] = num(m[1]), num(m[2])
         d["inst_comp"] = num(m[3])
+    d["about"] = about(txt)
     d["dist"] = price_dist(txt, d.get("band"))
     return d
 
@@ -377,6 +392,8 @@ def main():
         if no not in items and x.get("listed"):
             items[no] = x
 
+    profiles = json.loads(PROFILES.read_text(encoding="utf-8")) if PROFILES.exists() else {}
+
     def work(x):
         recent = not x.get("listed") or (TODAY - dt.date.fromisoformat(x["listing"])).days <= 14
         try:
@@ -390,6 +407,7 @@ def main():
                     x["lock"] = lockups(x["ips"]) or x.get("lock")
         except Exception as e:
             errors.append(f"{x['name']}: {e}")
+        x["profile"] = profiles.get(x["no"])
         compute(x)
         if not x.get("lock"):
             x["warn"].append("보호예수 자료 없음")

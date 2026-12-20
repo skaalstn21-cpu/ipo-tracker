@@ -51,6 +51,7 @@ dialog::backdrop{background:#0006}
 .d{padding:24px 24px 48px}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .x{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.about{margin:16px 0 0;font-size:15px;max-width:62ch}.about b{display:block;font-size:16px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px 18px;margin:18px 0 0}
 .kv div span{display:block;font-size:12px;color:var(--ink2)}
 .kv div b{font-size:17px;font-weight:600}
@@ -66,8 +67,8 @@ dialog::backdrop{background:#0006}
 footer{margin-top:36px;font-size:13px;color:var(--ink2)}
 footer dt{color:var(--ink);font-weight:600;margin-top:12px}footer dd{margin:2px 0 0}
 a{color:var(--down)}
-@media(max-width:640px){main{padding:20px 12px 40px}.d{padding:18px 14px 40px}h1{font-size:22px}th,td{padding:9px 9px}
-#list td.l:first-child,#list th.l:first-child{position:sticky;left:0;background:var(--card);max-width:130px;white-space:normal}}
+@media(max-width:640px){#cal td:nth-child(2){white-space:normal;min-width:104px;max-width:112px}#cal td:first-child{padding-right:2px}main{padding:20px 12px 40px}.d{padding:18px 14px 40px}h1{font-size:22px}th,td{padding:9px 9px}
+#list td.l:first-child,#list th.l:first-child{position:sticky;left:0;background:var(--card);max-width:150px;min-width:120px;white-space:normal}}
 </style>
 </head>
 <body>
@@ -88,7 +89,7 @@ a{color:var(--down)}
 <section>
   <div class="bar"><h2>종목별 수요예측과 유통물량</h2>
     <div class="ctl"><div class="seg" id="flt"><button data-v="all">전체</button><button data-v="up">상장 전</button><button data-v="on">상장 후</button></div>
-    <input type="search" id="q" placeholder="종목·주관사 검색" aria-label="종목·주관사 검색"></div></div>
+    <input type="search" id="q" placeholder="종목·사업·주관사 검색" aria-label="종목·사업·주관사 검색"></div></div>
   <div class="wrap"><table id="list"><thead></thead><tbody></tbody></table></div>
 </section>
 
@@ -104,6 +105,7 @@ a{color:var(--down)}
     <dt>락업 해제일</dt><dd>상장일에 보호예수 기간을 더한 날입니다. 휴장일이면 다음 거래일로 표시합니다. ‘약’이 붙은 우리사주 물량은 예탁일 기준이라 며칠 차이날 수 있습니다.</dd>
     <dt>확약 신청과 확약 배정</dt><dd>신청은 수요예측 때 기관이 써낸 수량 중 확약 비율, 배정은 기관이 실제 받은 주식 중 확약 비율입니다.</dd>
     <dt>기관 선호도 (자체 기준 100점)</dt><dd>경쟁률 30점(1,200:1 이상 만점) + 밴드 상단 이상 신청 비율 30점 + 확약 신청 비율 25점(20% 이상 만점) + 확정 공모가 위치 15점. 80점 이상 매우 높음, 60점 이상 높음, 40점 이상 보통, 그 아래 낮음.</dd>
+    <dt>기업 소개</dt><dd>38커뮤니케이션에 실린 사업 설명과 기사를 바탕으로 짧게 풀어 쓴 것입니다. 새로 추가된 종목은 출처의 첫 문장을 자동으로 가져옵니다.</dd>
     <dt>출처</dt><dd><a href="http://www.38.co.kr/html/fund/index.htm?o=k">38커뮤니케이션</a>(일정·수요예측·시세), <a href="http://www.ipostock.co.kr/">아이피오스탁</a>(주주별 보호예수). 스팩은 제외합니다. 투자 판단 전에는 DART 원문을 확인하세요.</dd>
   </dl>
 </footer>
@@ -132,6 +134,7 @@ function press(id,v,fn){const el=$(id);const set=x=>el.querySelectorAll('button'
   el.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.v);fn(b.dataset.v)}}}
 function next(x){return (x.overhang?.events||[]).find(e=>e.trade_date&&e.trade_date>=today&&e.pct>=1)}
 const price=x=>x.now||x.price;
+const tag=x=>x.profile?.tag||x.sector||'';
 
 function cal(){
   const ev=[];
@@ -143,7 +146,7 @@ function cal(){
   $('#cal tbody').innerHTML=ev.map(({d,x,e,ipo},i)=>{
     const o=x.overhang, sh=ipo?o?.free:e.shares, p=ipo?o?.free_pct:e.pct;
     return `<tr class="go" data-no="${esc(x.no)}"><td class="l">${ev[i-1]?.d===d?'':`${md(d)}<span class="s">${dday(d)}</span>`}</td>
-    <td class="l"><button class="nm">${esc(x.name)}</button><span class="s">${x.listing<=today?`공모가 대비 ${rt(ret(x.now,x.price))}`:`공모가 ${nf(x.price)}원`}</span></td>
+    <td class="l"><button class="nm">${esc(x.name)}</button> <span class="mute" style="font-size:12px">${esc(tag(x))}</span><span class="s">${x.listing<=today?`공모가 대비 ${rt(ret(x.now,x.price))}`:`공모가 ${nf(x.price)}원`}</span></td>
     <td class="l">${ipo?'<span class="tag ipo">신규 상장</span>':`<span class="tag">${e.approx?'약 ':''}${esc(e.label)} 해제</span>`}</td>
     <td><b>${pc(p)}</b><span class="s">${nf(sh)}주</span></td>
     <td>${ipo?'<span class="mute">첫날 유통</span>':`<span class="meter"><i style="width:${Math.min(e.vs_float,100)}%"></i></span>+${pc(e.vs_float,0)}`}</td>
@@ -151,7 +154,7 @@ function cal(){
 }
 
 const COL=[
- ['name','종목','l',x=>`<button class="nm">${esc(x.name)}</button><span class="s">${esc((x.lead||'').split(',')[0])}</span>`,x=>x.name],
+ ['name','종목','l',x=>`<button class="nm">${esc(x.name)}</button><span class="s">${esc(tag(x))}</span>`,x=>x.name],
  ['listing','상장일','',x=>x.listing?`${ymd(x.listing)}<span class="s">${dday(x.listing)}</span>`:`<span class="mute">미정</span><span class="s">${x.forecast?`수요예측 ${md(x.forecast[0])}~`:''}</span>`,x=>x.listing||'9999'],
  ['price','공모가','',x=>x.price?`${nf(x.price)}<span class="s">${esc(x.band_pos||'')}</span>`:x.band?`<span class="mute">${nf(x.band[0])}~${nf(x.band[1])}</span><span class="s">희망 밴드</span>`:'–',x=>x.price],
  ['score','기관 선호도','',x=>x.score==null?'<span class="mute">수요예측 전</span>':`<b>${esc(x.grade)}</b><span class="s">${x.score}점</span>`,x=>x.score],
@@ -165,7 +168,7 @@ const COL=[
 function list(){
   $('#list thead').innerHTML='<tr>'+COL.map(([k,t,c])=>`<th class="${c}" aria-sort="${sort.k===k?(sort.dir>0?'ascending':'descending'):'none'}"><button data-k="${k}">${t}${sort.k===k?(sort.dir>0?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
   const q=$('#q').value.trim().toLowerCase(), g=COL.find(c=>c[0]===sort.k)[4];
-  const it=D.items.filter(x=>(flt==='all'||(flt==='on')===!!(x.listing&&x.listing<=today))&&(!q||(x.name+(x.lead||'')).toLowerCase().includes(q)))
+  const it=D.items.filter(x=>(flt==='all'||(flt==='on')===!!(x.listing&&x.listing<=today))&&(!q||[x.name,x.lead,x.sector,x.profile?.tag,x.profile?.desc,x.about].join(' ').toLowerCase().includes(q)))
    .sort((a,b)=>{const u=g(a),v=g(b);if(u==null)return v==null?0:1;if(v==null)return -1;return (typeof u==='string'?u.localeCompare(v,'ko'):u-v)*sort.dir});
   $('#list tbody').innerHTML=it.map(x=>`<tr class="go" data-no="${esc(x.no)}">`+COL.map(c=>`<td class="${c[2]}">${c[3](x)}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${COL.length}" class="empty">조건에 맞는 종목이 없습니다.</td></tr>`;
 }
@@ -179,6 +182,7 @@ function detail(no){
   const x=D.items.find(i=>i.no===no); if(!x)return;
   const o=x.overhang, kv=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
   let h=`<div class="dh"><div><h2 style="font-size:22px">${esc(x.name)}</h2><p class="sub">${[x.market,x.code,x.sector,x.lead].filter(v=>v&&v!=='-').map(esc).join(' · ')}</p></div><button class="x" autofocus>닫기</button></div>`;
+  h+=`<p class="about">${x.profile?`<b>${esc(x.profile.tag)}</b> ${esc(x.profile.desc)}`:x.about?`${esc(x.about)} <span class="mute">(출처에서 자동 발췌)</span>`:'<span class="mute">기업 소개가 아직 없습니다.</span>'}</p>`;
   h+=`<div class="kv">${kv('상장일',x.listing?`${ymd(x.listing)} (${wd(x.listing)})`:'미정')}${kv('공모가',x.price?nf(x.price)+'원':'미확정')}${kv('희망 밴드',x.band?`${nf(x.band[0])}~${nf(x.band[1])}원`:'–')}${kv('시가총액(공모가)',o&&x.price?eok(o.total*x.price):'–')}${kv('일반 청약 경쟁률',x.retail_comp?x.retail_comp.toLocaleString()+':1':'–')}${kv('현재가',x.now?`${nf(x.now)}원 <small>${rt(ret(x.now,x.price))}</small>`:'–')}</div>`;
   if(x.warn?.length) h+=`<div class="note">${x.warn.map(esc).join('<br>')}</div>`;
   h+='<h3>수요예측: 기관이 얼마나 원했나</h3>';

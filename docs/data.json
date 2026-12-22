@@ -1,7 +1,46 @@
 {
- "updated": "2026-12-22T04:25+09:00",
+ "updated": "2026-12-22T12:52+09:00",
  "errors": [],
  "items": [
+  {
+   "no": "2367",
+   "name": "바이다",
+   "listed": false,
+   "market": "코스닥",
+   "code": "489620",
+   "sector": "그 외 기타 전자부품 제조업",
+   "lead": "NH투자증권",
+   "band": [
+    7000,
+    9000
+   ],
+   "price": null,
+   "offer_shares": 2200000,
+   "retail_comp": null,
+   "forecast": [
+    "2027-01-25",
+    "2027-01-29"
+   ],
+   "subscribe": [
+    "2027-02-02",
+    "2027-02-03"
+   ],
+   "listing": null,
+   "inst_comp": null,
+   "about": null,
+   "dist": null,
+   "ips": "B202606251",
+   "lock": null,
+   "profile": null,
+   "commit_applied_pct": null,
+   "top_pct": null,
+   "below_pct": null,
+   "score": null,
+   "grade": null,
+   "warn": [
+    "보호예수 자료 없음"
+   ]
+  },
   {
    "no": "2363",
    "name": "피지티",
@@ -1714,7 +1753,7 @@
     "desc": "연료전지에서 나온 전기를 바꿔 주는 인버터와 ESS용 전력변환장치(PCS)를 개발해 만듭니다."
    },
    "now": null,
-   "open": null,
+   "open": 17310,
    "close1": null,
    "asof": "2026-12-22",
    "overhang": {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:13+09:00",
+ "updated": "2026-12-23T12:17+09:00",
  "errors": [],
  "items": [
   {
@@ -30,16 +30,136 @@
    "about": null,
    "dist": null,
    "ips": "B202606251",
-   "lock": null,
+   "lock": {
+    "total": 16148992,
+    "lock_sum": 10560681,
+    "free_sum": 5588311,
+    "rows": [
+     {
+      "holder": "[최대주주]김병성",
+      "shares": 3299985,
+      "n": 36,
+      "unit": "개월",
+      "kind": "최대주주",
+      "lock": true
+     },
+     {
+      "holder": "[최대주주등]박세경 외 2인",
+      "shares": 4863427,
+      "n": 36,
+      "unit": "개월",
+      "kind": "최대주주",
+      "lock": true
+     },
+     {
+      "holder": "㈜와이지인베스트먼트 외 7사",
+      "shares": 1118618,
+      "n": 3,
+      "unit": "개월",
+      "kind": "기존주주",
+      "lock": true
+     },
+     {
+      "holder": "미래에셋증권㈜ 외 13사 및 1인",
+      "shares": 1212651,
+      "n": 1,
+      "unit": "개월",
+      "kind": "기존주주",
+      "lock": true
+     },
+     {
+      "holder": "상장 주선인 의무 인수분",
+      "shares": 66000,
+      "n": 6,
+      "unit": "개월",
+      "kind": "주관사",
+      "lock": true
+     },
+     {
+      "holder": "[기타기존주주]",
+      "shares": 3388311,
+      "kind": "기존주주",
+      "lock": false
+     },
+     {
+      "holder": "공모시 기관투자자",
+      "shares": 1650000,
+      "kind": "기관배정",
+      "lock": false
+     },
+     {
+      "holder": "공모시 일반투자자",
+      "shares": 550000,
+      "kind": "일반배정",
+      "lock": false
+     }
+    ]
+   },
    "profile": null,
    "commit_applied_pct": null,
    "top_pct": null,
    "below_pct": null,
    "score": null,
    "grade": null,
-   "warn": [
-    "보호예수 자료 없음"
-   ]
+   "warn": [],
+   "overhang": {
+    "total": 16148992,
+    "free": 5588311,
+    "free_pct": 34.6,
+    "free_by": {
+     "기존주주": 3388311,
+     "기관배정": 1650000,
+     "일반배정": 550000
+    },
+    "unknown": 0,
+    "events": [
+     {
+      "label": "1개월",
+      "shares": 1212651,
+      "pct": 7.51,
+      "vs_float": 21.7,
+      "by": {
+       "기존주주": 1212651
+      },
+      "cum": 6800962,
+      "cum_pct": 42.11
+     },
+     {
+      "label": "3개월",
+      "shares": 1118618,
+      "pct": 6.93,
+      "vs_float": 16.4,
+      "by": {
+       "기존주주": 1118618
+      },
+      "cum": 7919580,
+      "cum_pct": 49.04
+     },
+     {
+      "label": "6개월",
+      "shares": 66000,
+      "pct": 0.41,
+      "vs_float": 0.8,
+      "by": {
+       "주관사": 66000
+      },
+      "cum": 7985580,
+      "cum_pct": 49.45
+     },
+     {
+      "label": "36개월",
+      "shares": 8163412,
+      "pct": 50.55,
+      "vs_float": 102.2,
+      "by": {
+       "최대주주": 8163412
+      },
+      "cum": 16148992,
+      "cum_pct": 100.0
+     }
+    ]
+   },
+   "commit_alloc_pct": null
   },
   {
    "no": "2363",
@@ -1488,7 +1608,7 @@
     "desc": "편의점, 대형마트, 급식 등에 샐러드, 간편식, 젤리를 공급하는 식품 제조사입니다. 2025년 매출의 약 59%가 샐러드류입니다."
    },
    "now": null,
-   "open": null,
+   "open": 23500,
    "close1": null,
    "asof": "2026-12-23",
    "overhang": {

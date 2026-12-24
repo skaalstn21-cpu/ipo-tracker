@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:51+09:00",
+ "updated": "2026-12-24T12:11+09:00",
  "errors": [],
  "items": [
   {
@@ -699,6 +699,112 @@
    }
   },
   {
+   "no": "2368",
+   "name": "비앤비코리아",
+   "listed": false,
+   "market": "코스닥",
+   "code": "219730",
+   "sector": "화장품 제조업",
+   "lead": "미래에셋증권",
+   "band": [
+    60000,
+    70000
+   ],
+   "price": null,
+   "offer_shares": 2053000,
+   "retail_comp": null,
+   "forecast": [
+    "2027-01-12",
+    "2027-01-18"
+   ],
+   "subscribe": [
+    "2027-01-21",
+    "2027-01-22"
+   ],
+   "listing": null,
+   "inst_comp": null,
+   "about": null,
+   "dist": null,
+   "ips": "B202605263",
+   "lock": {
+    "total": 6218586,
+    "lock_sum": 4165586,
+    "free_sum": 2053000,
+    "rows": [
+     {
+      "holder": "[최대주주]㈜진백글로벌",
+      "shares": 4148920,
+      "n": 30,
+      "unit": "개월",
+      "kind": "최대주주",
+      "lock": true
+     },
+     {
+      "holder": "상장주선인 의무인수분",
+      "shares": 16666,
+      "n": 3,
+      "unit": "개월",
+      "kind": "주관사",
+      "lock": true
+     },
+     {
+      "holder": "공모시 기관투자자",
+      "shares": 1539750,
+      "kind": "기관배정",
+      "lock": false
+     },
+     {
+      "holder": "공모시 일반투자자",
+      "shares": 513250,
+      "kind": "일반배정",
+      "lock": false
+     }
+    ]
+   },
+   "profile": null,
+   "overhang": {
+    "total": 6218586,
+    "free": 2053000,
+    "free_pct": 33.01,
+    "free_by": {
+     "기관배정": 1539750,
+     "일반배정": 513250
+    },
+    "unknown": 0,
+    "events": [
+     {
+      "label": "3개월",
+      "shares": 16666,
+      "pct": 0.27,
+      "vs_float": 0.8,
+      "by": {
+       "주관사": 16666
+      },
+      "cum": 2069666,
+      "cum_pct": 33.28
+     },
+     {
+      "label": "30개월",
+      "shares": 4148920,
+      "pct": 66.72,
+      "vs_float": 200.5,
+      "by": {
+       "최대주주": 4148920
+      },
+      "cum": 6218586,
+      "cum_pct": 100.0
+     }
+    ]
+   },
+   "commit_alloc_pct": null,
+   "commit_applied_pct": null,
+   "top_pct": null,
+   "below_pct": null,
+   "score": null,
+   "grade": null,
+   "warn": []
+  },
+  {
    "no": "2361",
    "name": "이나인페이",
    "listed": false,
@@ -1373,7 +1479,7 @@
     "desc": "기업이 생성형 AI를 도입하고 운영할 수 있게 해 주는 플랫폼 ‘GenOS’를 개발해 공급합니다."
    },
    "now": null,
-   "open": null,
+   "open": 25300,
    "close1": null,
    "asof": "2026-12-24",
    "overhang": {

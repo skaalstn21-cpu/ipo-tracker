@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:00+09:00",
+ "updated": "2026-12-26T01:50+09:00",
  "errors": [],
  "items": [
   {
@@ -1481,7 +1481,7 @@
    "now": 22850,
    "open": 25300,
    "close1": 22850,
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "overhang": {
     "total": 13896900,
     "free": 3724180,
@@ -1720,7 +1720,7 @@
    "now": 11920,
    "open": 23500,
    "close1": 14700,
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "overhang": {
     "total": 7067500,
     "free": 2071455,
@@ -1989,7 +1989,7 @@
    "now": 8620,
    "open": 17310,
    "close1": 8670,
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "overhang": {
     "total": 14373425,
     "free": 4997671,
@@ -2282,7 +2282,7 @@
    "now": 10800,
    "open": 17700,
    "close1": 12680,
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "overhang": {
     "total": 13998955,
     "free": 4751628,
@@ -2529,7 +2529,7 @@
    "below_pct": 64.8,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 10,
    "grade": "낮음",
    "score_parts": {
@@ -2816,7 +2816,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 70,
    "grade": "높음",
    "score_parts": {
@@ -3095,7 +3095,7 @@
    "below_pct": 56.2,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 15,
    "grade": "낮음",
    "score_parts": {
@@ -3363,7 +3363,7 @@
    "below_pct": 76.3,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 9,
    "grade": "낮음",
    "score_parts": {
@@ -3616,7 +3616,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 76,
    "grade": "높음",
    "score_parts": {
@@ -3913,7 +3913,7 @@
    "below_pct": 0.3,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 68,
    "grade": "높음",
    "score_parts": {
@@ -4233,7 +4233,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 82,
    "grade": "매우 높음",
    "score_parts": {
@@ -4549,7 +4549,7 @@
    "warn": [
     "해제일을 알 수 없는 보호예수 77,886주(0.54%)는 일정에서 제외"
    ],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 83,
    "grade": "매우 높음",
    "score_parts": {
@@ -4842,7 +4842,7 @@
    "below_pct": 48.2,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 15,
    "grade": "낮음",
    "score_parts": {
@@ -5104,7 +5104,7 @@
    "below_pct": 48.4,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 14,
    "grade": "낮음",
    "score_parts": {
@@ -5405,7 +5405,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 87,
    "grade": "매우 높음",
    "score_parts": {
@@ -5725,7 +5725,7 @@
    "below_pct": 4.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 56,
    "grade": "보통",
    "score_parts": {
@@ -6013,7 +6013,7 @@
    "below_pct": 49.9,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 25,
    "grade": "낮음",
    "score_parts": {
@@ -6257,7 +6257,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 71,
    "grade": "높음",
    "score_parts": {
@@ -6482,7 +6482,7 @@
    "below_pct": 52.1,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 20,
    "grade": "낮음",
    "score_parts": {
@@ -6748,7 +6748,7 @@
    "warn": [
     "해제일을 알 수 없는 보호예수 4,285주(0.04%)는 일정에서 제외"
    ],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 83,
    "grade": "매우 높음",
    "score_parts": {
@@ -7003,7 +7003,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 96,
    "grade": "매우 높음",
    "score_parts": {
@@ -7288,7 +7288,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 86,
    "grade": "매우 높음",
    "score_parts": {
@@ -7603,7 +7603,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 97,
    "grade": "매우 높음",
    "score_parts": {
@@ -7896,7 +7896,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 72,
    "grade": "높음",
    "score_parts": {
@@ -8159,7 +8159,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 98,
    "grade": "매우 높음",
    "score_parts": {
@@ -8410,7 +8410,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 76,
    "grade": "높음",
    "score_parts": {
@@ -8680,7 +8680,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 100,
    "grade": "매우 높음",
    "score_parts": {
@@ -8970,7 +8970,7 @@
    "below_pct": 0.3,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 71,
    "grade": "높음",
    "score_parts": {
@@ -9260,7 +9260,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 95,
    "grade": "매우 높음",
    "score_parts": {
@@ -9504,7 +9504,7 @@
    "below_pct": 80.4,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 8,
    "grade": "낮음",
    "score_parts": {
@@ -9766,7 +9766,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 80,
    "grade": "매우 높음",
    "score_parts": {
@@ -10003,7 +10003,7 @@
    "below_pct": 49.1,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 17,
    "grade": "낮음",
    "score_parts": {
@@ -10268,7 +10268,7 @@
    "below_pct": 60.1,
    "band_pos": "하단 미만",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 10,
    "grade": "낮음",
    "score_parts": {
@@ -10533,7 +10533,7 @@
    "below_pct": 27.5,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 43,
    "grade": "보통",
    "score_parts": {
@@ -10803,7 +10803,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 65,
    "grade": "높음",
    "score_parts": {
@@ -11029,7 +11029,7 @@
    "below_pct": 0.3,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 43,
    "grade": "보통",
    "score_parts": {
@@ -11262,7 +11262,7 @@
    "below_pct": 10.4,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 26,
    "grade": "낮음",
    "score_parts": {
@@ -11521,7 +11521,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 69,
    "grade": "높음",
    "score_parts": {
@@ -11795,7 +11795,7 @@
    "below_pct": 0.9,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 41,
    "grade": "보통",
    "score_parts": {
@@ -12046,7 +12046,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 65,
    "grade": "높음",
    "score_parts": {
@@ -12326,7 +12326,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 96,
    "grade": "매우 높음",
    "score_parts": {
@@ -12620,7 +12620,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 84,
    "grade": "매우 높음",
    "score_parts": {
@@ -12908,7 +12908,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 100,
    "grade": "매우 높음",
    "score_parts": {
@@ -13177,7 +13177,7 @@
    "below_pct": 0.6,
    "band_pos": "하단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 37,
    "grade": "낮음",
    "score_parts": {
@@ -13445,7 +13445,7 @@
    "below_pct": 0.0,
    "band_pos": "상단",
    "warn": [],
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "score": 100,
    "grade": "매우 높음",
    "score_parts": {
